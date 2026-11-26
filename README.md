@@ -182,7 +182,3 @@ El stock disponible se calcula como `cantidadTotal − unidades en préstamos ac
 El análisis, los diagramas UML y DER, la arquitectura, las decisiones de diseño y los fragmentos de código se encuentran en el documento PDF entregado junto con este repositorio.
 
 ---
-
-## 12. Integrantes
-
-- Apellido, Nombre — legajo — GitHub: [@usuario](https://github.com/usuario)

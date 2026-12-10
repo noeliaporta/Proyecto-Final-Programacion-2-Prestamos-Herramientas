@@ -17,9 +17,14 @@ El sistema contempla dos actores: empleado y administrador. El empleado realiza 
 
 ### Estado actual
 
-El proyecto está en desarrollo. Actualmente funcionan el arranque de la aplicación, la conexión con la base de datos, las entidades JPA y los repositorios. También se verificó la lectura de los datos de prueba.
+El proyecto está en desarrollo. Actualmente funcionan:
 
-Todavía falta implementar los servicios, los controladores, las pantallas web y las operaciones de clientes, herramientas, préstamos y devoluciones.
+- El arranque de la aplicación y la conexión con la base de datos.
+- Todas las entidades JPA y los repositorios.
+- La carga y verificación de los datos de prueba.
+- El módulo completo de **Clientes** (servicio, controlador web en `/clientes` y vistas HTML para listado y formulario).
+
+Todavía falta implementar los servicios, controladores y pantallas web de herramientas, préstamos, devoluciones y administración.
 
 ## 2. Tecnologías utilizadas
 
@@ -35,7 +40,7 @@ Todavía falta implementar los servicios, los controladores, las pantallas web y
 | Maven | Gestión de dependencias y compilación |
 | Git y GitHub | Control de versiones |
 
-Las pantallas y los controladores todavía están pendientes de implementación.
+Actualmente los controladores y vistas de Thymeleaf están implementados para el módulo de Clientes; el resto de los módulos están pendientes.
 
 ## 3. Requisitos para ejecutar el sistema
 
@@ -71,11 +76,33 @@ Si la base ya está preparada, no es necesario importar nuevamente el script.
 
 Para la defensa, la consigna exige ejecutar la base de datos en un equipo y la aplicación en otro.
 
-Será necesario configurar el servidor para aceptar la conexión desde el equipo de la aplicación, otorgar los permisos correspondientes y permitir esa conexión en el firewall.
+1. **Obtener la IP del equipo que ejecuta la aplicación (backend):** es la dirección que va en `'IP_DEL_BACKEND'` dentro del SQL.
+   - En **Linux**: ejecutá `ip a` o `hostname -I` en la terminal y tomá la IPv4 de tu red local (por ejemplo `192.168.1.45`).
+   - En **Windows**: ejecutá `ipconfig` en PowerShell o CMD y mirá **Dirección IPv4** en el adaptador de red activo.
+2. **Obtener la IP del equipo que aloja la base de datos:** repetí el mismo comando (`ip a` / `hostname -I` o `ipconfig`) **en la máquina donde corre MySQL/MariaDB**. Esa IP es la que vas a usar luego en `DB_URL` en lugar de `localhost`.
+3. **Crear el usuario y asignar permisos en el servidor de base de datos:** conectate a MySQL/MariaDB (por ejemplo desde phpMyAdmin o consola SQL) en el equipo de la base con un usuario administrador y ejecutá lo siguiente, reemplazando `IP_DEL_BACKEND` por la IP real del equipo de la aplicación y verificando el nombre de la base:
 
-En ese caso, la dirección de conexión debe utilizar la IP del servidor de base de datos en lugar de `localhost`.
+```sql
+CREATE USER 'alquiler_app'@'IP_DEL_BACKEND'
+IDENTIFIED BY 'alquiapp23';
 
-La configuración y la prueba de este entorno están pendientes.
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX, REFERENCES
+ON prestamos_herramientas.*
+TO 'alquiler_app'@'IP_DEL_BACKEND';
+
+FLUSH PRIVILEGES;
+```
+### Importación con phpMyAdmin
+
+1. Iniciar MySQL y Apache desde XAMPP.
+2. Abrir phpMyAdmin.
+3. Seleccionar la opción **Importar**.
+4. Elegir `database.sql`.
+5. Ejecutar la importación, teniendo en cuenta la advertencia anterior.
+
+Apache se utiliza para acceder a phpMyAdmin. Para ejecutar la aplicación Spring Boot solo se necesita que el servidor de base de datos esté iniciado.
+
+Si la base ya está preparada, no es necesario importar nuevamente el script.
 
 ## 5. Configuración de la aplicación
 

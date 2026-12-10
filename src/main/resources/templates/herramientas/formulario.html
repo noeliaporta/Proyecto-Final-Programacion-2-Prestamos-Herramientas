@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${edicion} ? 'Editar herramienta' : 'Nueva herramienta'">Herramienta</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; background: #f4f6f9; color: #1f2937; }
+        .box { max-width: 560px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 8px; }
+        .campo { margin-bottom: 14px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.9rem; }
+        input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; }
+        .btn { padding: 9px 16px; border-radius: 6px; text-decoration: none; border: none; cursor: pointer; font-size: 0.92rem; }
+        .btn-primary { background: #2563eb; color: #fff; }
+        .btn-secondary { background: #e5e7eb; color: #111827; margin-left: 8px; }
+        .alert-err { background: #fee2e2; color: #991b1b; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2 th:text="${edicion} ? 'Editar herramienta' : 'Registrar herramienta'"></h2>
+
+    <div class="alert-err" th:if="${error}" th:text="${error}"></div>
+
+    <form th:action="${edicion} ? @{/herramientas/{id}(id=${herramientaId})} : @{/herramientas}"
+          th:object="${herramienta}" method="post">
+
+        <div class="campo">
+            <label for="nombre">Nombre *</label>
+            <input id="nombre" type="text" th:field="*{nombre}" required maxlength="100">
+        </div>
+
+        <div class="campo">
+            <label for="categoria">Categoría *</label>
+            <select id="categoria" th:field="*{categoria.id}" required>
+                <option value="" disabled th:selected="${herramienta.categoria == null || herramienta.categoria.id == null}">Seleccioná una categoría</option>
+                <option th:each="cat : ${categorias}" th:value="${cat.id}" th:text="${cat.nombre}"></option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="marca">Marca</label>
+            <input id="marca" type="text" th:field="*{marca}" maxlength="60">
+        </div>
+
+        <div class="campo">
+            <label for="modelo">Modelo</label>
+            <input id="modelo" type="text" th:field="*{modelo}" maxlength="60">
+        </div>
+
+        <div class="campo">
+            <label for="precioPorDia">Precio por día *</label>
+            <input id="precioPorDia" type="number" step="0.01" min="0.01" th:field="*{precioPorDia}" required>
+        </div>
+
+        <div class="campo">
+            <label for="cantidadTotal">Cantidad total (stock físico) *</label>
+            <input id="cantidadTotal" type="number" min="0" th:field="*{cantidadTotal}" required>
+        </div>
+
+        <div class="campo">
+            <label for="estado">Estado *</label>
+            <select id="estado" th:field="*{estado}">
+                <option th:each="est : ${estadosHerramienta}" th:value="${est}" th:text="${est}"></option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" rows="3" th:field="*{descripcion}" maxlength="255"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a class="btn btn-secondary" th:href="@{/herramientas}">Cancelar</a>
+    </form>
+</div>
+</body>
+</html>

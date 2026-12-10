@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Herramientas — Listado</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; background: #f4f6f9; color: #1f2937; }
+        .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+        .btn { display: inline-block; padding: 8px 14px; border-radius: 6px; text-decoration: none; border: none; cursor: pointer; font-size: 0.9rem; }
+        .btn-primary { background: #2563eb; color: #fff; }
+        .btn-secondary { background: #e5e7eb; color: #111827; }
+        .btn-warn { background: #dc2626; color: #fff; }
+        .alert-ok { background: #dcfce7; color: #166534; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; }
+        .alert-err { background: #fee2e2; color: #991b1b; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; }
+        table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; font-size: 0.92rem; }
+        th { background: #f9fafb; }
+        .acciones { display: flex; gap: 6px; align-items: center; }
+    </style>
+</head>
+<body>
+<div class="top">
+    <div>
+        <a class="btn btn-secondary" th:href="@{/}">← Inicio</a>
+        <h2 style="display:inline-block; margin-left: 10px;">Herramientas</h2>
+    </div>
+    <a class="btn btn-primary" th:href="@{/herramientas/nuevo}">+ Nueva herramienta</a>
+</div>
+
+<div class="alert-ok" th:if="${mensaje}" th:text="${mensaje}"></div>
+<div class="alert-err" th:if="${error}" th:text="${error}"></div>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Categoría</th>
+        <th>Marca / Modelo</th>
+        <th>Precio / día</th>
+        <th>Stock total</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+        <th>Stock total</th>
+        <th>Disponible</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="h : ${herramientas}">
+        <td th:text="${h.id}"></td>
+        <td th:text="${h.nombre}"></td>
+        <td th:text="${h.categoria != null ? h.categoria.nombre : '-'}"></td>
+        <td th:text="${(h.marca != null ? h.marca : '') + ' ' + (h.modelo != null ? h.modelo : '')}"></td>
+        <td th:text="${h.precioPorDia}"></td>
+        <td th:text="${h.cantidadTotal}"></td>
+        <td th:text="${h.estado}"></td>
+        <td class="acciones">
+            <a class="btn btn-secondary" th:href="@{/herramientas/{id}/editar(id=${h.id})}">Editar</a>
+            <form th:action="@{/herramientas/{id}/baja(id=${h.id})}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-warn" th:disabled="${h.estado.name() == 'FUERA_DE_SERVICIO'}">Baja</button>
+            </form>
+        </td>
+        <td th:text="${h.cantidadTotal}"></td>
+        <td th:text="${stockDisponible[h.id]}"></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(herramientas)}">
+        <td colspan="8">No hay herramientas cargadas todavía.</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

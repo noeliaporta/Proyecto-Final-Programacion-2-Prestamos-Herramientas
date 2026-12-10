@@ -119,4 +119,19 @@ public class ClienteController {
             return "clientes/formulario";
         }
     }
+    @PostMapping("/{id}/baja")
+    public String darDeBaja(
+            @PathVariable("id") Long id,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+            clienteService.darDeBaja(id);
+            redirectAttributes.addFlashAttribute(
+                    "mensaje",
+                    "El cliente se dio de baja correctamente.");
+        } catch (ReglaNegocioException exception) {
+            redirectAttributes.addFlashAttribute("error", exception.getMessage());
+        }
+        return "redirect:/clientes";
+    }
 }

@@ -31,6 +31,46 @@
             padding: 0 20px;
         }
 
+        .acciones-barra {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-primario {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .btn-secundario {
+            background-color: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .btn-baja {
+            background-color: #fee2e2;
+            color: #991b1b;
+            padding: 6px 10px;
+            font-size: 13px;
+        }
+
+        .acciones-fila {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
         .tabla-contenedor {
             overflow-x: auto;
             background-color: white;
@@ -63,6 +103,7 @@
             background-color: white;
             border: 1px solid #ddd;
             border-radius: 6px;
+            margin-bottom: 16px;
         }
     </style>
 </head>
@@ -76,9 +117,10 @@
     <h2>Clientes activos</h2>
     <p>Listado de clientes registrados y habilitados.</p>
 
-    <p>
-        <a th:href="@{/clientes/nuevo}">Nuevo cliente</a>
-    </p>
+    <div class="acciones-barra">
+        <a class="btn btn-secundario" th:href="@{/}">← Inicio</a>
+        <a class="btn btn-primario" th:href="@{/clientes/nuevo}">+ Nuevo cliente</a>
+    </div>
 
     <p class="mensaje"
        th:if="${mensaje != null}"
@@ -119,9 +161,17 @@
                 <td th:text="${cliente.telefono != null ? cliente.telefono : '-'}"></td>
                 <td th:text="${cliente.email != null ? cliente.email : '-'}"></td>
                 <td>
-                    <a th:href="@{/clientes/{id}/editar(id=${cliente.id})}">
-                        Editar
-                    </a>
+                    <div class="acciones-fila">
+                        <a class="btn btn-secundario"
+                           th:href="@{/clientes/{id}/editar(id=${cliente.id})}">
+                            Editar
+                        </a>
+                        <form th:action="@{/clientes/{id}/baja(id=${cliente.id})}"
+                              method="post"
+                              style="display: inline;">
+                            <button type="submit" class="btn btn-baja">Dar de baja</button>
+                        </form>
+                    </div>
                 </td>
             </tr>
             </tbody>

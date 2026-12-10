@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Devoluciones</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; background: #f4f6f9; color: #1f2937; }
+        .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+        .btn { display: inline-block; padding: 8px 14px; border-radius: 6px; text-decoration: none; border: none; cursor: pointer; font-size: 0.9rem; }
+        .btn-secondary { background: #e5e7eb; color: #111827; }
+        .btn-success { background: #16a34a; color: #fff; }
+        .alert-ok { background: #dcfce7; color: #166534; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; }
+        .alert-err { background: #fee2e2; color: #991b1b; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; }
+        table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; font-size: 0.9rem; vertical-align: top; }
+        th { background: #f9fafb; }
+        ul.items { margin: 0; padding-left: 18px; }
+    </style>
+</head>
+<body>
+<div class="top">
+    <div>
+        <a class="btn btn-secondary" th:href="@{/}">← Inicio</a>
+        <a class="btn btn-secondary" th:href="@{/prestamos}">Ver préstamos</a>
+        <h2 style="display:inline-block; margin-left: 10px;">Devoluciones</h2>
+    </div>
+</div>
+
+<div class="alert-ok" th:if="${mensaje}" th:text="${mensaje}"></div>
+<div class="alert-err" th:if="${error}" th:text="${error}"></div>
+
+<table>
+    <thead>
+    <tr>
+        <th># Préstamo</th>
+        <th>Cliente</th>
+        <th>Herramientas</th>
+        <th>Vencimiento</th>
+        <th>Fecha devolución</th>
+        <th>Estado</th>
+        <th>Acción</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="p : ${prestamos}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.cliente != null ? p.cliente.denominacion : '-'}"></td>
+        <td>
+            <ul class="items">
+                <li th:each="d : ${p.detalles}"
+                    th:text="${(d.herramienta != null ? d.herramienta.nombre : '-') + ' × ' + d.cantidad}">
+                </li>
+            </ul>
+        </td>
+        <td th:text="${p.fechaVencimiento}"></td>
+        <td th:text="${p.fechaDevolucion != null ? p.fechaDevolucion : 'Pendiente'}"></td>
+        <td th:text="${p.estado}"></td>
+        <td>
+            <form th:if="${p.estado.name() == 'ACTIVO'}"
+                  th:action="@{/devoluciones/{id}/devolver(id=${p.id})}" method="post">
+                <button type="submit" class="btn btn-success">Registrar devolución</button>
+            </form>
+            <span th:unless="${p.estado.name() == 'ACTIVO'}">Devuelto / Cerrado</span>
+        </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(prestamos)}">
+        <td colspan="7">No hay préstamos para gestionar devoluciones.</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

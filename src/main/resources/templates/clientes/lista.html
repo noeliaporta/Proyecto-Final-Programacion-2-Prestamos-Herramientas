@@ -1,74 +1,144 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<header th:replace="~{fragmentos/encabezado :: encabezado}"></header>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clientes — Préstamo de Herramientas</title>
+
+    <link rel="stylesheet"
+          href="/css/estilos.css"
+          th:href="@{/css/estilos.css}">
+</head>
 
 <body>
+
 <header th:replace="~{fragmentos/encabezado :: encabezado}"></header>
 
-<main>
-    <h2>Clientes activos</h2>
-    <p>Listado de clientes registrados y habilitados.</p>
+<main class="pagina">
 
-    <div class="acciones-barra">
-        <a class="btn btn-secundario" th:href="@{/}">← Inicio</a>
-        <a class="btn btn-primario" th:href="@{/clientes/nuevo}">+ Nuevo cliente</a>
+    <div class="titulo-pagina">
+        <div>
+            <span class="etiqueta-seccion">Administración</span>
+            <h2>Clientes activos</h2>
+            <p>Listado de clientes registrados y habilitados.</p>
+        </div>
+
+        <div class="acciones-barra">
+            <a class="btn btn-secundario" th:href="@{/}">
+                ← Inicio
+            </a>
+
+            <a class="btn btn-primario" th:href="@{/clientes/nuevo}">
+                + Nuevo cliente
+            </a>
+        </div>
     </div>
 
-    <p class="mensaje"
+    <p class="mensaje ok"
        th:if="${mensaje != null}"
        th:text="${mensaje}"
        role="status">
     </p>
 
-    <p class="mensaje" th:if="${#lists.isEmpty(clientes)}">
-        No hay clientes activos registrados.
-    </p>
+    <div class="estado-vacio" th:if="${#lists.isEmpty(clientes)}">
+        <h3>No hay clientes activos</h3>
+        <p>Registra un cliente para comenzar a gestionar préstamos.</p>
 
-    <div class="tabla-contenedor"
-         th:unless="${#lists.isEmpty(clientes)}">
-
-        <table>
-            <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Apellido</th>
-                <th>Razón social</th>
-                <th>CUIL/CUIT</th>
-                <th>Tipo</th>
-                <th>Teléfono</th>
-                <th>Email</th>
-                <th>Acciones</th>
-            </tr>
-            </thead>
-
-            <tbody>
-            <tr th:each="cliente : ${clientes}">
-                <td th:text="${cliente.id}"></td>
-                <td th:text="${cliente.nombre != null ? cliente.nombre : '-'}"></td>
-                <td th:text="${cliente.apellido != null ? cliente.apellido : '-'}"></td>
-                <td th:text="${cliente.razonSocial != null ? cliente.razonSocial : '-'}"></td>
-                <td th:text="${cliente.cuit}"></td>
-                <td th:text="${cliente.tipoCliente}"></td>
-                <td th:text="${cliente.telefono != null ? cliente.telefono : '-'}"></td>
-                <td th:text="${cliente.email != null ? cliente.email : '-'}"></td>
-                <td>
-                    <div class="acciones-fila">
-                        <a class="btn btn-secundario"
-                           th:href="@{/clientes/{id}/editar(id=${cliente.id})}">
-                            Editar
-                        </a>
-                        <form th:action="@{/clientes/{id}/baja(id=${cliente.id})}"
-                              method="post"
-                              style="display: inline;">
-                            <button type="submit" class="btn btn-baja">Dar de baja</button>
-                        </form>
-                    </div>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+        <a class="btn btn-primario" th:href="@{/clientes/nuevo}">
+            + Registrar cliente
+        </a>
     </div>
+
+    <section class="panel"
+             th:unless="${#lists.isEmpty(clientes)}"
+             aria-labelledby="titulo-directorio">
+
+        <div class="panel-encabezado">
+            <h3 id="titulo-directorio">Directorio de clientes</h3>
+
+            <span class="contador"
+                  th:text="${#lists.size(clientes)} + ' clientes'">
+            </span>
+        </div>
+
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Apellido</th>
+                    <th scope="col">Razón social</th>
+                    <th scope="col">CUIL/CUIT</th>
+                    <th scope="col">Tipo</th>
+                    <th scope="col">Teléfono</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Acciones</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="cliente : ${clientes}">
+
+                    <td>
+                        <span class="codigo" th:text="${cliente.id}"></span>
+                    </td>
+
+                    <td class="texto-destacado"
+                        th:text="${cliente.nombre != null ? cliente.nombre : '-'}">
+                    </td>
+
+                    <td th:text="${cliente.apellido != null ? cliente.apellido : '-'}">
+                    </td>
+
+                    <td th:text="${cliente.razonSocial != null ? cliente.razonSocial : '-'}">
+                    </td>
+
+                    <td class="texto-nowrap" th:text="${cliente.cuit}"></td>
+
+                    <td>
+                        <span class="etiqueta-tipo"
+                              th:text="${cliente.tipoCliente}">
+                        </span>
+                    </td>
+
+                    <td class="texto-nowrap"
+                        th:text="${cliente.telefono != null ? cliente.telefono : '-'}">
+                    </td>
+
+                    <td th:text="${cliente.email != null ? cliente.email : '-'}">
+                    </td>
+
+                    <td>
+                        <div class="acciones-fila">
+
+                            <a class="btn btn-secundario btn-sm"
+                               th:href="@{/clientes/{id}/editar(id=${cliente.id})}">
+                                Editar
+                            </a>
+
+                            <form th:action="@{/clientes/{id}/baja(id=${cliente.id})}"
+                                  method="post">
+
+                                <button type="submit"
+                                        class="btn btn-baja btn-sm">
+                                    Dar de baja
+                                </button>
+
+                            </form>
+                        </div>
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
 </main>
+
 </body>
 </html>

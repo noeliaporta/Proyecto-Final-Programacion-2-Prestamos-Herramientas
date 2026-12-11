@@ -1,20 +1,39 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
+
 <body>
 
-<header th:fragment="encabezado">
+<header class="encabezado" th:fragment="encabezado">
+
     <div class="encabezado-contenido">
 
-        <h1>Sistema de Préstamo de Herramientas</h1>
+        <a class="marca" th:href="@{/}">
+            <span class="marca-icono" aria-hidden="true">H</span>
+
+            <div>
+                <h1>Sistema de Préstamo de Herramientas</h1>
+                <span class="marca-subtitulo">
+                    Gestión de inventario y préstamos
+                </span>
+            </div>
+        </a>
 
         <div class="barra-usuario" th:if="${usuarioActual != null}">
-            <span th:text="'Sesión: ' + ${usuarioActual}"></span>
+
+            <span class="sesion-usuario"
+                  th:text="'Sesión: ' + ${usuarioActual}">
+            </span>
 
             <form th:action="@{/logout}" method="post">
-                <button type="submit" class="boton-salir">Cerrar sesión</button>
+                <button type="submit" class="boton-salir">
+                    Cerrar sesión
+                </button>
             </form>
+
         </div>
+
     </div>
+
 </header>
 
 </body>

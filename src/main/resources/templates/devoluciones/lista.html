@@ -2,60 +2,71 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" th:href="@{/css/estilos.css}">
     <title>Devoluciones</title>
 
 </head>
 <body>
-<div class="top">
-    <div>
-        <a class="btn btn-secondary" th:href="@{/}">← Inicio</a>
-        <a class="btn btn-secondary" th:href="@{/prestamos}">Ver préstamos</a>
-        <h2 style="display:inline-block; margin-left: 10px;">Devoluciones</h2>
+
+<header th:replace="~{fragmentos/encabezado :: encabezado}"></header>
+
+<main class="pagina">
+    <div class="top">
+        <div>
+            <a class="btn btn-secondary" th:href="@{/}">← Inicio</a>
+            <a class="btn btn-secondary" th:href="@{/prestamos}">Ver préstamos</a>
+            <h2 style="display:inline-block; margin-left: 10px;">Devoluciones</h2>
+        </div>
     </div>
-</div>
 
-<div class="alert-ok" th:if="${mensaje}" th:text="${mensaje}"></div>
-<div class="alert-err" th:if="${error}" th:text="${error}"></div>
+    <div class="alert-ok" th:if="${mensaje}" th:text="${mensaje}"></div>
+    <div class="alert-err" th:if="${error}" th:text="${error}"></div>
+    <div class="panel">
+        <div class="tabla-contenedor">
 
-<table>
-    <thead>
-    <tr>
-        <th># Préstamo</th>
-        <th>Cliente</th>
-        <th>Herramientas</th>
-        <th>Vencimiento</th>
-        <th>Fecha devolución</th>
-        <th>Estado</th>
-        <th>Acción</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="p : ${prestamos}">
-        <td th:text="${p.id}"></td>
-        <td th:text="${p.cliente != null ? p.cliente.denominacion : '-'}"></td>
-        <td>
-            <ul class="items">
-                <li th:each="d : ${p.detalles}"
-                    th:text="${(d.herramienta != null ? d.herramienta.nombre : '-') + ' × ' + d.cantidad}">
-                </li>
-            </ul>
-        </td>
-        <td th:text="${p.fechaVencimiento}"></td>
-        <td th:text="${p.fechaDevolucion != null ? p.fechaDevolucion : 'Pendiente'}"></td>
-        <td th:text="${p.estado}"></td>
-        <td>
-            <form th:if="${p.estado.name() == 'ACTIVO'}"
-                  th:action="@{/devoluciones/{id}/devolver(id=${p.id})}" method="post">
-                <button type="submit" class="btn btn-success">Registrar devolución</button>
-            </form>
-            <span th:unless="${p.estado.name() == 'ACTIVO'}">Devuelto / Cerrado</span>
-        </td>
-    </tr>
-    <tr th:if="${#lists.isEmpty(prestamos)}">
-        <td colspan="7">No hay préstamos para gestionar devoluciones.</td>
-    </tr>
-    </tbody>
-</table>
+            <table>
+                <thead>
+                <tr>
+                    <th># Préstamo</th>
+                    <th>Cliente</th>
+                    <th>Herramientas</th>
+                    <th>Vencimiento</th>
+                    <th>Fecha devolución</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${prestamos}">
+                    <td th:text="${p.id}"></td>
+                    <td th:text="${p.cliente != null ? p.cliente.denominacion : '-'}"></td>
+                    <td>
+                        <ul class="items">
+                            <li th:each="d : ${p.detalles}"
+                                th:text="${(d.herramienta != null ? d.herramienta.nombre : '-') + ' × ' + d.cantidad}">
+                            </li>
+                        </ul>
+                    </td>
+                    <td th:text="${p.fechaVencimiento}"></td>
+                    <td th:text="${p.fechaDevolucion != null ? p.fechaDevolucion : 'Pendiente'}"></td>
+                    <td th:text="${p.estado}"></td>
+                    <td>
+                        <form th:if="${p.estado.name() == 'ACTIVO'}"
+                              th:action="@{/devoluciones/{id}/devolver(id=${p.id})}" method="post">
+                            <button type="submit" class="btn btn-success">Registrar devolución</button>
+                        </form>
+                        <span th:unless="${p.estado.name() == 'ACTIVO'}">Devuelto / Cerrado</span>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(prestamos)}">
+                    <td colspan="7">No hay préstamos para gestionar devoluciones.</td>
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</main>
 </body>
 </html>

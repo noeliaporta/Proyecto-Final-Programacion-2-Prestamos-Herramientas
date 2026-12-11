@@ -1,38 +1,172 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+
     <title>Préstamo de Herramientas — Inicio</title>
 
+    <link rel="stylesheet"
+          href="/css/estilos.css"
+          th:href="@{/css/estilos.css}">
 </head>
+
 <body>
-<div class="container">
-    <h1>Sistema de Préstamo de Herramientas</h1>
-    <p class="sub">UTN INSPT — Programación 2 | Panel inicial de navegación</p>
 
-    <div class="grid">
-        <a class="card" th:href="@{/clientes}">
-            <strong>Clientes <span class="badge-ok">Activo</span></strong>
-            <span>Gestión de clientes, altas, bajas y consultas.</span>
+<header th:replace="~{fragmentos/encabezado :: encabezado}"></header>
+
+<main class="pagina inicio">
+
+    <section class="inicio-bienvenida"
+             aria-labelledby="titulo-inicio">
+
+        <div>
+            <span class="etiqueta-seccion">Panel principal</span>
+
+            <h2 id="titulo-inicio">¿Qué necesitas gestionar?</h2>
+
+            <p th:if="${esAdmin}">
+                Tienes acceso a los módulos operativos y a la
+                administración de empleados y administradores.
+            </p>
+
+            <p th:unless="${esAdmin}">
+                Tienes acceso a la gestión de clientes, herramientas,
+                préstamos y devoluciones.
+            </p>
+        </div>
+
+        <span class="inicio-identificador"
+              th:text="${esAdmin ? 'Administrador' : 'Empleado'}">
+        </span>
+
+    </section>
+
+    <nav class="modulos-grid" aria-label="Módulos del sistema">
+
+        <!-- DISPONIBLE PARA EMPLEADOS Y ADMINISTRADORES -->
+
+        <a class="modulo-card modulo-clientes"
+           th:href="@{/clientes}">
+
+            <div class="modulo-cabecera">
+                <span class="modulo-icono" aria-hidden="true">CL</span>
+                <span class="modulo-etiqueta">Clientes</span>
+            </div>
+
+            <h3>Gestión de clientes</h3>
+
+            <p>
+                Registra clientes, actualiza sus datos y
+                consulta los clientes habilitados.
+            </p>
+
+            <span class="modulo-acceso">
+                Ver clientes
+                <span aria-hidden="true">→</span>
+            </span>
+
         </a>
 
-        <a class="card" th:href="@{/herramientas}">
-            <strong>Herramientas <span class="badge-ok">Activo</span></strong>
-            <span>Catálogo de herramientas, altas, edición y bajas.</span>
+        <a class="modulo-card modulo-herramientas"
+           th:href="@{/herramientas}">
+
+            <div class="modulo-cabecera">
+                <span class="modulo-icono" aria-hidden="true">HE</span>
+                <span class="modulo-etiqueta">Inventario</span>
+            </div>
+
+            <h3>Herramientas</h3>
+
+            <p>
+                Consulta el catálogo y gestiona las altas,
+                modificaciones y bajas de herramientas.
+            </p>
+
+            <span class="modulo-acceso">
+                Ver herramientas
+                <span aria-hidden="true">→</span>
+            </span>
+
         </a>
 
-        <a class="card" th:href="@{/prestamos}">
-            <strong>Préstamos <span class="badge-ok">Activo</span></strong>
-            <span>Registro de préstamos y cálculo de importes.</span>
+        <a class="modulo-card modulo-prestamos"
+           th:href="@{/prestamos}">
+
+            <div class="modulo-cabecera">
+                <span class="modulo-icono" aria-hidden="true">PR</span>
+                <span class="modulo-etiqueta">Préstamos</span>
+            </div>
+
+            <h3>Gestión de préstamos</h3>
+
+            <p>
+                Registra préstamos, consulta sus detalles
+                y realiza el seguimiento de vencimientos.
+            </p>
+
+            <span class="modulo-acceso">
+                Ver préstamos
+                <span aria-hidden="true">→</span>
+            </span>
+
         </a>
 
-        <a class="card" th:href="@{/devoluciones}">
-            <strong>Devoluciones <span class="badge-ok">Activo</span></strong>
-            <span>Registro de devoluciones y reposición de stock.</span>
+        <a class="modulo-card modulo-devoluciones"
+           th:href="@{/devoluciones}">
+
+            <div class="modulo-cabecera">
+                <span class="modulo-icono" aria-hidden="true">DE</span>
+                <span class="modulo-etiqueta">Devoluciones</span>
+            </div>
+
+            <h3>Devolución de herramientas</h3>
+
+            <p>
+                Registra devoluciones y actualiza
+                la disponibilidad de las herramientas.
+            </p>
+
+            <span class="modulo-acceso">
+                Ver devoluciones
+                <span aria-hidden="true">→</span>
+            </span>
+
         </a>
-    </div>
-</div>
+
+        <!-- EXCLUSIVO DEL ADMINISTRADOR -->
+
+        <a class="modulo-card modulo-empleados"
+           th:if="${esAdmin}"
+           th:href="@{/empleados}">
+
+            <div class="modulo-cabecera">
+                <span class="modulo-icono" aria-hidden="true">AD</span>
+                <span class="modulo-etiqueta">Solo administrador</span>
+            </div>
+
+            <h3>Empleados y administradores</h3>
+
+            <p>
+                Administración de usuarios del sistema:
+                creación de empleados y administradores, y bajas.
+            </p>
+
+            <span class="modulo-acceso">
+                Gestionar usuarios
+                <span aria-hidden="true">→</span>
+            </span>
+
+        </a>
+
+    </nav>
+
+    <footer class="inicio-pie">
+        UTN INSPT · Programación 2 · Sistema de Préstamo de Herramientas
+    </footer>
+
+</main>
+
 </body>
 </html>
